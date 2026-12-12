@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telco Customer Churn - Business Requirements Document</title>
+  <style>
+    :root {
+      --navy: #172a46;
+      --blue: #1f6feb;
+      --cyan: #36a2eb;
+      --green: #2e7d32;
+      --amber: #b7791f;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --line: #d9e2ec;
+      --panel: #f8fafc;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eef3f8;
+      font-family: Segoe UI, Arial, sans-serif;
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy), #24588a);
+      color: var(--white);
+      padding: 38px max(24px, 7vw);
+    }
+    header h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 44px); }
+    header p { margin: 4px 0; color: #dbeafe; }
+    main {
+      max-width: 1080px;
+      margin: 28px auto 56px;
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(23, 42, 70, 0.12);
+      padding: 30px clamp(22px, 5vw, 56px);
+    }
+    h2 {
+      color: var(--navy);
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 8px;
+      margin-top: 36px;
+    }
+    h3 { color: #1d4ed8; margin-top: 26px; }
+    .status {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fff7ed;
+      color: #9a6700;
+      border: 1px solid #fed7aa;
+      font-weight: 700;
+    }
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .fact {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--cyan);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .fact strong { display: block; color: var(--navy); font-size: 21px; }
+    .fact span { color: var(--muted); font-size: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #edf4fb; color: var(--navy); }
+    ul { padding-left: 22px; }
+    .problem {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin: 12px 0;
+      padding: 14px 18px;
+    }
+    .problem h3 { margin-top: 2px; }
+    .problem dl {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      margin: 0;
+    }
+    .problem dt { font-weight: 700; color: var(--muted); }
+    .problem dd { margin: 0 0 5px; }
+    .notice {
+      border-left: 4px solid var(--amber);
+      background: #fffbeb;
+      padding: 12px 16px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 650px) {
+      .problem dl { grid-template-columns: 1fr; }
+      .problem dd { margin-bottom: 8px; }
+      th, td { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Telco Customer Churn</h1>
+    <p>Business Requirements Document</p>
+    <p>Milestone 01 - Business Data Analytics &amp; Interactive Dashboard</p>
+    <div class="status">Draft for approval - Milestone 02 not started</div>
+  </header>
+
+  <main>
+    <h2>1. Project Introduction</h2>
+    <p>This project develops a reusable business analytics solution for understanding and predicting customer churn. It combines data-quality assessment, exploratory analysis, predictive modelling, reporting, and an interactive dashboard.</p>
+    <p>The solution is academic in purpose and will remain grounded in values calculated from the supplied dataset. It does not assume causes of churn before evidence is produced.</p>
+
+    <h2>2. Business Objectives</h2>
+    <ol>
+      <li>Quantify customer retention and churn.</li>
+      <li>Identify measurable relationships between churn and customer attributes.</li>
+      <li>Compare month-to-month, one-year, and two-year contract patterns.</li>
+      <li>Identify high-risk customer segments for retention campaigns.</li>
+      <li>Build and evaluate reproducible churn classification models.</li>
+      <li>Present verified findings through an interactive dashboard.</li>
+      <li>Preserve decisions, discussions, and project progress.</li>
+    </ol>
+
+    <h2>3. Problem Statement</h2>
+    <p>The business lacks one data-supported view of churn, associated factors, and customers who may require proactive retention. This project will determine what can be concluded from the available 7,043-customer record set.</p>
+
+    <h2>4. Verified Dataset Baseline</h2>
+    <div class="fact-grid">
+      <div class="fact"><strong>7,043</strong><span>Customer records</span></div>
+      <div class="fact"><strong>21</strong><span>Dataset columns</span></div>
+      <div class="fact"><strong>26.54%</strong><span>Observed churn rate</span></div>
+      <div class="fact"><strong>1,869</strong><span>Churned customers</span></div>
+      <div class="fact"><strong>5,174</strong><span>Retained customers</span></div>
+      <div class="fact"><strong>11</strong><span>Blank TotalCharges strings</span></div>
+      <div class="fact"><strong>0</strong><span>Duplicate records</span></div>
+      <div class="fact"><strong>16.21%</strong><span>Senior citizens</span></div>
+    </div>
+
+    <h3>Data-Quality Findings</h3>
+    <ul>
+      <li>No duplicate rows were detected.</li>
+      <li>Standard null values were not detected in any column.</li>
+      <li><code>TotalCharges</code> is loaded as text and contains 11 blank strings.</li>
+      <li>Mean tenure is 32.37 months.</li>
+      <li>Mean monthly charges are 64.76.</li>
+      <li>Mean valid total charges are 2,283.30.</li>
+    </ul>
+
+    <h2>5. Business and Functional Requirements</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Requirement</th></tr></thead>
+      <tbody>
+        <tr><td>BR-01</td><td>Load the original CSV without modifying or overwriting it.</td></tr>
+        <tr><td>BR-02</td><td>Produce data-quality and preprocessing reports.</td></tr>
+        <tr><td>BR-03</td><td>Analyze churn across customer, contract, service, tenure, and billing dimensions.</td></tr>
+        <tr><td>BR-04</td><td>Build interpretable and reproducible churn models.</td></tr>
+        <tr><td>BR-05</td><td>Compare models using held-out test data and classification metrics.</td></tr>
+        <tr><td>BR-06</td><td>Make dashboard values come from actual backend APIs and dataset calculations.</td></tr>
+        <tr><td>BR-07</td><td>Support filtering and explainable visualizations.</td></tr>
+        <tr><td>BR-08</td><td>Generate downloadable reports and exports.</td></tr>
+        <tr><td>BR-09</td><td>Persist project conversations and decisions.</td></tr>
+        <tr><td>BR-10</td><td>Document assumptions, limitations, and data provenance.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Target Variable</h2>
+    <p><strong>Target:</strong> <code>Churn</code>; classes are <code>Yes</code> and <code>No</code>.</p>
+    <p><strong>Learning task:</strong> Binary classification. During model encoding, <code>Yes = 1</code> and <code>No = 0</code>.</p>
+
+    <h2>7. Project Scope</h2>
+    <h3>In Scope</h3>
+    <ul>
+      <li>Dataset loading and validation</li>
+      <li>Missing, invalid, and categorical field treatment</li>
+      <li>Exploratory analysis and customer segmentation</li>
+      <li>Logistic Regression, Decision Tree, and Random Forest models</li>
+      <li>Backend APIs, SQLite, and interactive dashboard</li>
+      <li>Persistent conversation history</li>
+      <li>PDF/DOCX reports and technical documentation</li>
+      <li>Testing and validation</li>
+    </ul>
+    <h3>Out of Scope</h3>
+    <ul>
+      <li>Real-time systems and external customer platforms</li>
+      <li>Causal claims based on observational data</li>
+      <li>Guaranteed individual prediction accuracy</li>
+      <li>Live marketing-system integration</li>
+      <li>External AI API integration unless separately approved</li>
+    </ul>
+
+    <h2>8. Investigable Business Problems</h2>
+    <p class="notice">These are proposed analyses, not current findings. No causal or comparative conclusion is asserted until actual calculations are completed.</p>
+
+    <div class="problem">
+      <h3>P01 - Overall Churn Level</h3>
+      <dl>
+        <dt>Business question</dt><dd>What proportion of customers churned?</dd>
+        <dt>Required columns</dt><dd><code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Frequency counts and churn percentage.</dd>
+        <dt>Expected output</dt><dd>Retained/churned counts and percentage chart.</dd>
+        <dt>Decision supported</dt><dd>Reporting baseline and retention priority.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P02 - Churn by Contract</h3>
+      <dl>
+        <dt>Business question</dt><dd>Does churn differ across contract types?</dd>
+        <dt>Required columns</dt><dd><code>Contract</code>, <code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Crosstab, row percentages, and grouped bar chart.</dd>
+        <dt>Expected output</dt><dd>Churn rate for each contract type.</dd>
+        <dt>Decision supported</dt><dd>Contract conversion and renewal programs.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P03 - Churn by Payment Method</h3>
+      <dl>
+        <dt>Business question</dt><dd>Which payment methods have the highest observed churn rates?</dd>
+        <dt>Required columns</dt><dd><code>PaymentMethod</code>, <code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Crosstab and churn-rate comparison.</dd>
+        <dt>Expected output</dt><dd>Ranked payment-method churn rates.</dd>
+        <dt>Decision supported</dt><dd>Payment-process or communication initiatives for testing.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P04 - Churn by Tenure</h3>
+      <dl>
+        <dt>Business question</dt><dd>At what tenure periods is churn concentrated?</dd>
+        <dt>Required columns</dt><dd><code>tenure</code>, <code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Tenure distribution, tenure bands, and box plot.</dd>
+        <dt>Expected output</dt><dd>Churn rate and distribution by tenure band.</dd>
+        <dt>Decision supported</dt><dd>Lifecycle support and renewal outreach.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P05 - Churn by Monthly Charges</h3>
+      <dl>
+        <dt>Business question</dt><dd>Is monthly charge level associated with churn?</dd>
+        <dt>Required columns</dt><dd><code>MonthlyCharges</code>, <code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Distribution comparison and charge-binned churn rates.</dd>
+        <dt>Expected output</dt><dd>Histogram, box plot, and charge-band rates.</dd>
+        <dt>Decision supported</dt><dd>Offers, pricing reviews, or plan matching.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P06 - Churn by Internet Service</h3>
+      <dl>
+        <dt>Business question</dt><dd>How does churn vary by internet service type?</dd>
+        <dt>Required columns</dt><dd><code>InternetService</code>, <code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Crosstab and grouped churn rates.</dd>
+        <dt>Expected output</dt><dd>Churn rates for DSL, fiber optic, and no internet.</dd>
+        <dt>Decision supported</dt><dd>Operational or commercial review of service segments.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P07 - Churn by Technical Support</h3>
+      <dl>
+        <dt>Business question</dt><dd>Is technical support availability associated with churn?</dd>
+        <dt>Required columns</dt><dd><code>TechSupport</code>, <code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Crosstab and churn-rate chart.</dd>
+        <dt>Expected output</dt><dd>Churn rate by technical support state.</dd>
+        <dt>Decision supported</dt><dd>Support bundle and proactive support programs.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P08 - Churn by Online Security</h3>
+      <dl>
+        <dt>Business question</dt><dd>Is online security availability associated with churn?</dd>
+        <dt>Required columns</dt><dd><code>OnlineSecurity</code>, <code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Crosstab and churn-rate chart.</dd>
+        <dt>Expected output</dt><dd>Churn rates across security states.</dd>
+        <dt>Decision supported</dt><dd>Security bundle positioning and adoption.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P09 - Churn by Household Status</h3>
+      <dl>
+        <dt>Business question</dt><dd>Do partner or dependent status relate to observed churn?</dd>
+        <dt>Required columns</dt><dd><code>Partner</code>, <code>Dependents</code>, <code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Individual and combined crosstabs.</dd>
+        <dt>Expected output</dt><dd>Churn rates for household categories.</dd>
+        <dt>Decision supported</dt><dd>Household and family plan targeting.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P10 - Churn by Senior Citizen Status</h3>
+      <dl>
+        <dt>Business question</dt><dd>Does senior citizen status relate to churn?</dd>
+        <dt>Required columns</dt><dd><code>SeniorCitizen</code>, <code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Crosstab and churn-rate comparison.</dd>
+        <dt>Expected output</dt><dd>Churn rate for each senior citizen state.</dd>
+        <dt>Decision supported</dt><dd>Segment-specific service and retention options.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P11 - Churn by Optional Services</h3>
+      <dl>
+        <dt>Business question</dt><dd>Do optional digital services distinguish retained and churned customers?</dd>
+        <dt>Required columns</dt><dd><code>OnlineBackup</code>, <code>StreamingTV</code>, <code>StreamingMovies</code>, <code>DeviceProtection</code>, <code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Crosstabs and aggregate service-adoption indicators.</dd>
+        <dt>Expected output</dt><dd>Churn rates by optional service usage.</dd>
+        <dt>Decision supported</dt><dd>Bundle, adoption, and engagement initiatives.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P12 - Customer Segmentation</h3>
+      <dl>
+        <dt>Business question</dt><dd>Which combinations of tenure, contract, service, and charges define meaningful risk segments?</dd>
+        <dt>Required columns</dt><dd><code>tenure</code>, <code>Contract</code>, <code>InternetService</code>, <code>MonthlyCharges</code>, <code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Rule-based or clustering-based segmentation.</dd>
+        <dt>Expected output</dt><dd>Segment names, customer counts, and churn rates.</dd>
+        <dt>Decision supported</dt><dd>Retention budget and campaign intensity.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P13 - Churn Prediction</h3>
+      <dl>
+        <dt>Business question</dt><dd>Can customer attributes predict churn on unseen customers?</dd>
+        <dt>Required columns</dt><dd>Usable demographic, account, service, and billing features; <code>Churn</code></dd>
+        <dt>Proposed analysis</dt><dd>Leakage-free train-test split, encoding, model training, and metric comparison.</dd>
+        <dt>Expected output</dt><dd>Metrics, confusion matrix, ROC-AUC, and feature interpretation.</dd>
+        <dt>Decision supported</dt><dd>Whether to use a model in a decision-support workflow.</dd>
+      </dl>
+    </div>
+
+    <div class="problem">
+      <h3>P14 - Data Quality and Usability</h3>
+      <dl>
+        <dt>Business question</dt><dd>What data-quality issues may affect analysis and model reliability?</dd>
+        <dt>Required columns</dt><dd>All 21 columns</dd>
+        <dt>Proposed analysis</dt><dd>Missing, duplicate, text consistency, type, range, and uniqueness checks.</dd>
+        <dt>Expected output</dt><dd>Data-quality report and treatment log.</dd>
+        <dt>Decision supported</dt><dd>Preprocessing rules and record treatment.</dd>
+      </dl>
+    </div>
+
+    <h2>9. Project Limitations</h2>
+    <ol>
+      <li>The data are historical and observational; associations do not prove causation.</li>
+      <li>The data do not include campaign, complaint, service-quality, or external market variables.</li>
+      <li>The 11 blank <code>TotalCharges</code> records require a documented preprocessing decision.</li>
+      <li>The target is moderately imbalanced: 26.54% churned.</li>
+      <li>Generalization cannot be certified outside the source population.</li>
+    </ol>
+
+    <h2>10. Success Criteria</h2>
+    <ul>
+      <li>The BRD separates actual facts from proposed analyses.</li>
+      <li>Every problem includes question, importance, columns, analysis, output, and decision.</li>
+      <li>Verified dataset facts match the source CSV.</li>
+      <li>Academic and business stakeholder requirements are represented.</li>
+      <li>Scope, limitations, assumptions, and approvals are explicit.</li>
+      <li>The Markdown and HTML versions contain equivalent content.</li>
+    </ul>
+
+    <h2>11. Approval Record</h2>
+    <table>
+      <tbody>
+        <tr><th>Primary audience</th><td>Academic submission</td></tr>
+        <tr><th>Document format</th><td>Markdown plus website-ready HTML</td></tr>
+        <tr><th>Churn definition</th><td>Use the existing <code>Churn</code> column only</td></tr>
+        <tr><th>Approval status</th><td>Pending user review</td></tr>
+      </tbody>
+    </table>
+
+    <div class="notice">
+      <strong>Next milestone:</strong> Milestone 02 has not started. Approval is required before proceeding.
+    </div>
+  </main>
+
+  <footer>
+    Telco Customer Churn Business Requirements Document
+  </footer>
+</body>
+</html>

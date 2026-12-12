@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telco Customer Churn Analytics</title>
+  <link rel="stylesheet" href="/frontend/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">TC</span>
+      <div><strong>Telco Analytics</strong><small>Churn Intelligence</small></div>
+    </div>
+    <nav id="sidebar-nav">
+      <button class="nav-item active" data-page="overview">Overview</button>
+      <button class="nav-item" data-page="dataset">Dataset Explorer</button>
+      <button class="nav-item" data-page="quality">Data Quality</button>
+      <button class="nav-item" data-page="preprocessing">Preprocessing</button>
+      <button class="nav-item" data-page="eda">Exploratory Analysis</button>
+      <button class="nav-item" data-page="churn">Churn Analysis</button>
+      <button class="nav-item" data-page="ml">Machine Learning</button>
+      <button class="nav-item" data-page="insights">Business Insights</button>
+      <button class="nav-item" data-page="documentation">Documentation</button>
+      <button class="nav-item" data-page="workspace">Project Workspace</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">BUSINESS INTELLIGENCE</p>
+        <h1 id="page-title">Overview</h1>
+      </div>
+      <div class="top-actions">
+        <button id="theme-toggle" class="icon-button" title="Toggle theme">Theme</button>
+        <a class="icon-button" href="/api/report?type=brd" download>Export BRD</a>
+      </div>
+    </header>
+
+    <section class="page active" id="overview">
+      <div class="metric-grid" id="overview-metrics"></div>
+      <div class="grid-two">
+        <article class="panel"><h2>Churn Distribution</h2><canvas id="overview-churn-chart"></canvas></article>
+        <article class="panel"><h2>Contract Distribution</h2><canvas id="overview-contract-chart"></canvas></article>
+      </div>
+    </section>
+
+    <section class="page" id="dataset">
+      <article class="panel">
+        <div class="toolbar">
+          <input id="dataset-search" type="search" placeholder="Search visible rows">
+          <select id="dataset-limit"><option>25</option><option>50</option><option>100</option></select>
+        </div>
+        <div class="table-wrap"><table id="dataset-table"><thead></thead><tbody></tbody></table></div>
+        <div class="pagination"><button id="dataset-prev">Previous</button><span id="dataset-page"></span><button id="dataset-next">Next</button></div>
+      </article>
+    </section>
+
+    <section class="page" id="quality">
+      <div class="metric-grid" id="quality-metrics"></div>
+      <article class="panel"><h2>Data Quality Summary</h2><pre id="quality-details"></pre></article>
+    </section>
+
+    <section class="page" id="preprocessing">
+      <div class="metric-grid" id="preprocessing-metrics"></div>
+      <article class="panel"><h2>Preprocessing Log</h2><pre id="preprocessing-details"></pre></article>
+    </section>
+
+    <section class="page" id="eda">
+      <article class="panel"><h2>EDA Chart Overview</h2><div id="eda-chart-list" class="card-list"></div></article>
+      <article class="panel"><h2>Selected Observations</h2><div id="eda-observations"></div></article>
+    </section>
+
+    <section class="page" id="churn">
+      <div class="grid-two">
+        <article class="panel"><h2>Churn by Contract</h2><canvas id="contract-churn-chart"></canvas></article>
+        <article class="panel"><h2>Churn by Payment Method</h2><canvas id="payment-churn-chart"></canvas></article>
+      </div>
+    </section>
+
+    <section class="page" id="ml">
+      <article class="panel">
+        <h2>Model Comparison</h2>
+        <div class="table-wrap"><table id="model-table"><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody></tbody></table></div>
+      </article>
+      <article class="panel">
+        <h2>Churn Prediction</h2>
+        <form id="prediction-form" class="form-grid">
+          <label>Tenure (months)<input name="tenure" type="number" value="12" min="0" max="72"></label>
+          <label>Monthly Charges<input name="MonthlyCharges" type="number" value="70" min="0"></label>
+          <label>Contract<select name="Contract"><option>Month-to-month</option><option>One year</option><option>Two year</option></select></label>
+          <label>Payment Method<select name="PaymentMethod"><option>Electronic check</option><option>Mailed check</option><option>Bank transfer (automatic)</option><option>Credit card (automatic)</option></select></label>
+          <button type="submit">Predict Churn</button>
+        </form>
+        <div id="prediction-result"></div>
+      </article>
+    </section>
+
+    <section class="page" id="insights">
+      <div class="metric-grid" id="insight-metrics"></div>
+      <article class="panel"><h2>Decision Support</h2><div id="insight-details"></div></article>
+    </section>
+
+    <section class="page" id="documentation">
+      <article class="panel">
+        <h2>Project Documentation</h2>
+        <div class="doc-links">
+          <a href="/api/report?type=brd" download>Business Requirements Document</a>
+          <a href="/api/report?type=eda" download>EDA Documentation</a>
+          <a href="/api/report?type=markdown" download>Machine Learning Report</a>
+          <a href="/api/report?type=pdf" download>Business Report (PDF)</a>
+          <a href="/api/report?type=docx" download>Business Report (DOCX)</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="page" id="workspace">
+      <div class="workspace-grid">
+        <aside class="panel conversation-list">
+          <button id="new-conversation" class="primary">New Discussion</button>
+          <input id="conversation-search" type="search" placeholder="Search discussions">
+          <div id="conversation-items"></div>
+        </aside>
+        <article class="panel chat-panel">
+          <h2 id="chat-title">Select or create a discussion</h2>
+          <div id="chat-messages"></div>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" placeholder="Enter a project question or decision" autocomplete="off">
+            <button type="submit">Send</button>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="/frontend/js/dashboard.js"></script>
+</body>
+</html>
